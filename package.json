@@ -7,6 +7,14 @@
   "module": "dist/tinydate.mjs",
   "main": "dist/tinydate.js",
   "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/tinydate.mjs",
+      "require": "./dist/tinydate.js"
+    },
+    "./package.json": "./package.json"
+  },
   "license": "MIT",
   "author": {
     "name": "Luke Edwards",
