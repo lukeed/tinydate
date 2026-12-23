@@ -36,6 +36,15 @@ test('rendering', t => {
 	t.end();
 });
 
+test('stray closing brace', t => {
+	t.is(render('score: 5}'), 'score: 5}', 'leaves a `}` without an opening `{` untouched');
+	t.is(render('{YYYY}}'), '2017}', 'leaves a `}` after a token untouched');
+	t.is(render('a{YYYY}b 5}'), 'a2017b 5}', 'renders a token and leaves a later `}` untouched');
+	t.is(render('{YYYY}-{MM}-{DD}}'), '2017-05-01}', 'leaves a `}` after a date untouched');
+
+	t.end();
+});
+
 test('customize', t => {
 	t.plan(5);
 
