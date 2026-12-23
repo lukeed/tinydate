@@ -1,4 +1,4 @@
-var RGX = /([^{]*?)\w(?=\})/g;
+var RGX = /\{([^{]*?)\w(?=\})/g;
 
 var MAP = {
 	YYYY: 'getFullYear',
@@ -18,9 +18,10 @@ export default function (str, custom) {
 
 	str.replace(RGX, function (key, _, idx) {
 		// save preceding string
-		parts.push(str.substring(offset, idx - 1));
+		parts.push(str.substring(offset, idx));
 		offset = idx += key.length + 1;
 		// save function
+		key = key.slice(1);
 		parts.push(custom && custom[key] || function (d) {
 			return ('00' + (typeof MAP[key] === 'string' ? d[MAP[key]]() : MAP[key](d))).slice(-key.length);
 		});
